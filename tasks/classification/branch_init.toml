@@ -1,0 +1,32 @@
+extends = 'base.toml'
+
+# 八融合词元分类器的初始化对照。平行线性头对照使用 train_size_ablation.toml 中对应的初始化。
+
+[meta]
+title = '任务分支与任务融合 token：初始化交叉'
+description = '主方法在 IN-MAE 与 IN21k-sup 初始化下的微调'
+
+[model]
+structure = 'task_branch'
+branch_depth = 1
+branch_tokens = 8
+
+[output]
+save_path = 'outputs/experiments/branch/{run_id}_train{train_ratio}_seed{training.seed}'
+
+[grid]
+train_ratio = [0.1, 1.0]
+training.seed = [42, 43, 44]
+
+[[run]]
+id = 'imagenet_mae_tokens8_depth1'
+model.name = 'vit_base_patch16_224.mae'
+model.pretrained = true
+
+[[run]]
+id = 'imagenet21k_tokens8_depth1'
+model.name = 'vit_base_patch16_224.augreg_in21k'
+model.pretrained = true
+model.global_pool = 'token'
+training.transform.mean = [0.5, 0.5, 0.5]
+training.transform.std = [0.5, 0.5, 0.5]

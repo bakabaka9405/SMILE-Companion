@@ -1,0 +1,19 @@
+extends = 'base.toml'
+
+[meta]
+title = '平行线性分类头'
+description = '使用继续预训练权重，在 10% 与 100% 的标注训练集上微调'
+
+[output]
+save_path = 'outputs/experiments/train_size_ablation/{run_id}_train{train_ratio}_seed{training.seed}'
+
+[grid]
+train_ratio = [0.1, 1.0]
+training.seed = [42, 43, 44]
+
+[[run]]
+id = 'imagenet_mae_ffhq_ce'
+model.name = 'vit_base_patch16'
+model.pretrained = false
+model.checkpoint_path = 'outputs/experiments/pretrain/imagenet_mae_ffhq/checkpoint_0100.pth'
+model.source_grid_size = [7, 14]

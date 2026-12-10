@@ -1,0 +1,12 @@
+extends = 'base.toml'
+
+[meta]
+title = 'ImageNet-MAE -> FFHQ MAE Pretrain'
+description = '以原始 ImageNet-MAE 完整权重初始化 encoder 和 decoder，使用 112×224 矩形位置编码，在 FFHQ 上继续 MAE 预训练'
+
+[model]
+pretrained = 'checkpoints/mae_pretrain_vit_base.pth'
+
+[training]
+epochs = 100
+warmup_epochs = 10

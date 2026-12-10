@@ -1,0 +1,12 @@
+extends = 'base.toml'
+
+[meta]
+title = 'Smile 评分 分解 CLM (r = 16，主方法)'
+description = '群体审美 + 评分者整体偏差 + 评分者特异性偏差 + 噪声的多评分者累积链接模型，秩 16（秩扫描中 RPS 最低者，扫描见 factor_rank.toml）'
+
+[model]
+objective = 'clm_factor'
+rank = 16
+
+[training]
+rater_embedding_weight = 0.01

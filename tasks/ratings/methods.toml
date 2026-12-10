@@ -1,0 +1,25 @@
+extends = 'base.toml'
+
+# 评分方法对比（独立评分头的各类建模方式）：方法为 run 条目（id 即输出目录名）
+# 主方法见 multihead_clm_factor_r16.toml
+
+[meta]
+title = 'Smile 评分方法对比'
+
+[output]
+save_path = 'outputs/experiments/ratings_cv/{run_id}/rep{protocol.fold_seed}'
+
+[[run]]
+id = 'mean_mse'
+meta.description = '23 位评分者均分单头 MSE 回归'
+model.objective = 'mean_mse'
+
+[[run]]
+id = 'multihead_ce'
+meta.description = '23 位评分者各一个 5 类交叉熵分类头'
+model.objective = 'ce'
+
+[[run]]
+id = 'multihead_clm'
+meta.description = '23 位评分者各一个累积链接模型（CLM）头'
+model.objective = 'clm'

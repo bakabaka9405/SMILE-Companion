@@ -1,0 +1,49 @@
+extends = 'base.toml'
+
+# 每个任务一个 run 条目（id 即输出目录名前缀）；训练集比例 × seed 为 grid
+# 共享 backbone 一侧即 train_size_ablation 的 imagenet_mae_ffhq_ce
+
+[meta]
+title = '独立训练消融'
+description = '独立训练消融：基于 IN-MAE→FFHQ 权重，每个任务单独训练一个 backbone 与分类头'
+
+[model]
+name = 'vit_base_patch16'
+pretrained = false
+checkpoint_path = 'outputs/experiments/pretrain/imagenet_mae_ffhq/checkpoint_0100.pth'
+source_grid_size = [7, 14]
+
+[output]
+save_path = 'outputs/experiments/single_task/{run_id}_train{train_ratio}_seed{training.seed}'
+
+[grid]
+train_ratio = [0.1, 1.0]
+training.seed = [42, 43, 44]
+
+[[run]]
+id = 'task1'
+targets = ['smile_line']
+
+[[run]]
+id = 'task2'
+targets = ['smile_arc']
+
+[[run]]
+id = 'task3'
+targets = ['posterior_tooth_display']
+
+[[run]]
+id = 'task4'
+targets = ['lower_incisor_display']
+
+[[run]]
+id = 'task5'
+targets = ['lower_lip_incisal_edge']
+
+[[run]]
+id = 'task6'
+targets = ['upper_lip_curvature']
+
+[[run]]
+id = 'task7'
+targets = ['buccal_corridor']

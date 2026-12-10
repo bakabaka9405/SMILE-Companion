@@ -1,0 +1,7 @@
+extends = 'multihead_clm_factor_r16.toml'
+_remove = ['grid']
+
+# 复现第 0 次五折交叉验证，保留用于折外空间归因的完整权重。
+[output]
+save_path = 'outputs/results/ratings_training'
+save_models = true

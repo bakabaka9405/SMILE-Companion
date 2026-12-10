@@ -1,0 +1,32 @@
+extends = 'imagenet_mae_ffhq.toml'
+
+# 数据规模为 run 条目：从 FFHQ 随机抽取（sample_seed = 0），总迭代步数与全量 100 epoch 对齐，warmup 取 epoch 数的 10%
+# 100% 即 imagenet_mae_ffhq.toml
+
+[meta]
+title = 'ImageNet-MAE -> FFHQ MAE Pretrain (data scale)'
+description = '无标注数据规模消融：随机抽取部分 FFHQ，按总迭代步数与全量 100 epoch 对齐'
+
+[dataset.params]
+sample_seed = 0
+
+[output]
+save_path = 'outputs/experiments/unlabeled_scale/pretrain/unlabeled_scale_{run_id}'
+
+[[run]]
+id = '010'
+dataset.params.sample_ratio = 0.1
+training.epochs = 1000
+training.warmup_epochs = 100
+
+[[run]]
+id = '025'
+dataset.params.sample_ratio = 0.25
+training.epochs = 400
+training.warmup_epochs = 40
+
+[[run]]
+id = '050'
+dataset.params.sample_ratio = 0.5
+training.epochs = 200
+training.warmup_epochs = 20

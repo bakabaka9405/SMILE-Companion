@@ -1,0 +1,30 @@
+extends = 'base.toml'
+_remove = ['model.checkpoint_path', 'model.source_grid_size']
+
+[meta]
+title = '秩为 16 的分解累积链接评分模型初始权重对照'
+
+[model]
+name = 'vit_base_patch16_224.mae'
+pretrained = true
+
+[output]
+save_path = 'outputs/experiments/ratings_cv/{run_id}/rep{protocol.fold_seed}'
+
+[[run]]
+id = 'imagenet_mae_multihead_clm_factor_r16'
+meta.description = 'ImageNet-1K 掩码自编码器权重：分解累积链接模型（r = 16，主方法）'
+model.objective = 'clm_factor'
+model.rank = 16
+training.rater_embedding_weight = 0.01
+
+[[run]]
+id = 'imagenet21k_multihead_clm_factor_r16'
+meta.description = 'ImageNet-21K 有监督权重：分解累积链接模型（r = 16，主方法）'
+model.name = 'vit_base_patch16_224.augreg_in21k'
+model.global_pool = 'token'
+model.objective = 'clm_factor'
+model.rank = 16
+training.rater_embedding_weight = 0.01
+training.transform.mean = [0.5, 0.5, 0.5]
+training.transform.std = [0.5, 0.5, 0.5]

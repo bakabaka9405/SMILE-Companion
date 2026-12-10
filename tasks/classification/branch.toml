@@ -1,0 +1,32 @@
+extends = 'base.toml'
+
+[meta]
+title = '任务分支与任务融合 token'
+description = '共享前 11 个 block，末尾 block 分别处理全部 98 个 patch token 或 8 个融合 token'
+
+[model]
+name = 'vit_base_patch16'
+pretrained = false
+checkpoint_path = 'outputs/experiments/pretrain/imagenet_mae_ffhq/checkpoint_0100.pth'
+source_grid_size = [7, 14]
+structure = 'task_branch'
+
+[output]
+save_path = 'outputs/experiments/branch/{run_id}_train{train_ratio}_seed{training.seed}'
+
+[grid]
+train_ratio = [0.1, 1.0]
+training.seed = [42, 43, 44]
+
+# 平行线性头基线取自 train_size_ablation 的 imagenet_mae_ffhq_ce
+
+# 末尾 1 个 block 按任务复制，分支处理全部 98 个 patch token
+[[run]]
+id = 'separate_depth1'
+model.branch_depth = 1
+
+# 主方法：各任务把共享 patch token 融合为 8 个任务专属 token，再进入该任务的末尾 block
+[[run]]
+id = 'tokens8_depth1'
+model.branch_depth = 1
+model.branch_tokens = 8

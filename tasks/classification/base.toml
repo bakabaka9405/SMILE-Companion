@@ -1,0 +1,60 @@
+task_type = 'multitask_classification'
+imports = ['../../src/smile_companion/classification/task.py']
+
+[dataset]
+feeder = 'smile_multitask_sheet'
+
+[dataset.params]
+root = 'data/classification/images'
+sheet = 'data/classification/labels.xlsx'
+split_table = 'data/classification/split.csv'
+
+[dataset.params.targets]
+smile_line = { column = 1, num_classes = 3, offset = -1 }
+smile_arc = { column = 2, num_classes = 4, offset = 0 }
+posterior_tooth_display = { column = 3, num_classes = 5, offset = 0 }
+lower_incisor_display = { column = 4, num_classes = 3, offset = -1 }
+lower_lip_incisal_edge = { column = 5, num_classes = 3, offset = -1 }
+upper_lip_curvature = { column = 6, num_classes = 3, offset = -1 }
+buccal_corridor = { column = 7, num_classes = 3, offset = -1 }
+
+[model]
+num_classes = { smile_line = 3, smile_arc = 4, posterior_tooth_display = 5, lower_incisor_display = 3, lower_lip_incisal_edge = 3, upper_lip_curvature = 3, buccal_corridor = 3 }
+img_size = [112, 224]
+drop_path_rate = 0.1
+global_pool = 'avg'
+
+[training]
+seed = 42
+epochs = 50
+batch_size = 64
+accum_iter = 1
+blr = 0.001
+weight_decay = 0.05
+layer_decay = 0.75
+warmup_epochs = 5
+min_lr = 1e-6
+per_iteration = true
+smoothing = 0.1
+num_workers = [8, 2]
+use_scheduler = true
+use_amp = true
+clip_grad = false
+max_norm = 1.0
+
+[training.transform]
+mean = [0.485, 0.456, 0.406]
+std = [0.229, 0.224, 0.225]
+
+[evaluation]
+val_metrics = ['f1', 'acc', 'mae']
+average_metrics = ['f1', 'mae']
+test_metrics = ['acc', 'precision', 'recall', 'f1', 'auroc', 'mae']
+watch_metric = 'avg_f1'
+watch_mode = 'max'
+
+[output]
+save_path = 'outputs/experiments/finetune/{task_id}'
+save_best = true
+best_export = 'final'
+log = true
